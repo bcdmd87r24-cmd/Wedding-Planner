@@ -681,7 +681,7 @@ function updateBookingDraft() {
     ' на площадке «Амбар». Прошу уточнить, свободна ли дата, и рассказать об условиях бронирования и внесения депозита.';
   const link = $('booking-link');
   const url = new URL(link.href);
-  url.searchParams.set('text',message);
+  url.search = '?text=' + encodeURIComponent(message);
   link.href = url;
   $('booking-draft').value = message;
   $('booking-status').textContent = '';
