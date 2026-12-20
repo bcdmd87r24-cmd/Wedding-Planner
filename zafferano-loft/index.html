@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zafferano LOFT 2027</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4efe5;
+      --card: #fcfaf4;
+      --ink: #282f20;
+      --muted: #555c4b;
+      --olive: #53603a;
+      --olive-deep: #3b482b;
+      --sage: #e8eadc;
+      --rule: #d9d2be;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #faf6ee, var(--paper) 48rem);
+      color: var(--ink);
+      font: 1rem/1.55 var(--sans);
+    }
+    main { width: min(1120px, calc(100% - 48px)); margin-inline: auto; padding-block: 28px 54px; }
+    [hidden] { display: none !important; }
+    a { color: var(--olive-deep); text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid #596747; outline-offset: 3px; }
+    small, .muted { color: var(--muted); }
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 370px;
+      margin-bottom: 28px;
+      padding: clamp(30px, 5.6vw, 68px);
+      border: 1px solid #e0d6bd;
+      border-radius: 21px;
+      background: linear-gradient(90deg, #f8f1e4 0%, rgba(248, 241, 228, .97) 32%, rgba(248, 241, 228, .12) 69%, transparent 84%),
+        #f5eddb url("../wedding-botanical.webp") center right / cover no-repeat;
+      box-shadow: 0 12px 28px rgba(54, 47, 32, .07);
+    }
+    .hero-copy { max-width: 530px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--olive-deep);
+      font: 700 .72rem/1.35 var(--sans);
+      text-transform: uppercase;
+      letter-spacing: .17em;
+    }
+    .brand::before { content: ''; width: 21px; height: 1px; background: #7a845e; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.75rem, 7.1vw, 4.9rem);
+      line-height: .99;
+      letter-spacing: -.035em;
+    }
+    h1 em { display: block; color: var(--olive-deep); font-weight: 400; }
+    .hero-description { max-width: 29ch; margin: 19px 0 21px; font: clamp(1.1rem, 2vw, 1.27rem)/1.4 var(--serif); }
+    .hero-action, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 21px;
+      border: 1px solid var(--olive);
+      border-radius: 26px;
+      background: var(--olive);
+      color: #fffdf5;
+      font: 600 .92rem/1.35 var(--sans);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hero-action:hover, button:hover { background: var(--olive-deep); color: #fffdf5; }
+    .hero-action:focus-visible, button:focus-visible { outline-color: var(--olive-deep); }
+    .layout { display: grid; gap: 20px; align-items: start; }
+    .steps { display: grid; min-width: 0; gap: 20px; }
+    .card {
+      min-width: 0;
+      padding: clamp(19px, 3.2vw, 31px);
+      border: 1px solid var(--rule);
+      border-radius: 17px;
+      background: var(--card);
+      box-shadow: 0 5px 18px rgba(54, 47, 32, .045);
+      scroll-margin-top: 18px;
+    }
+    .result-card { border-top: 3px solid var(--olive); }
+    h2 {
+      margin: 0 0 18px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--rule);
+      font-size: clamp(1.56rem, 2.9vw, 2.12rem);
+      line-height: 1.09;
+      letter-spacing: -.018em;
+    }
+    .card > h2 + .muted { margin-top: -5px; font-size: .94rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(170px,100%),1fr)); gap: 14px; }
+    label { display: block; min-width: 0; font-size: .87rem; font-weight: 600; }
+    input:not([type=checkbox]), select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      margin-top: 5px;
+      padding: 9px 11px;
+      border: 1px solid #b4b49c;
+      border-radius: 8px;
+      background: #fffdf7;
+      color: inherit;
+      font: 1rem/1.25 var(--sans);
+    }
+    input::placeholder { color: #666b5c; }
+    .wedding-date { min-inline-size: 0; }
+    #date { display: block; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; text-align: left; }
+    @supports (-webkit-touch-callout: none) {
+      #date { -webkit-appearance: none; }
+    }
+    input[type=date]::-webkit-date-and-time-value { text-align: left; }
+    input[type=checkbox] { accent-color: var(--olive); }
+    #budget-help { display: block; margin-top: 6px; font-weight: 400; line-height: 1.35; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    td { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    td:last-child { padding-left: 8px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #totalLabel { margin: 17px 0 1px; font-size: .88rem; }
+    .total {
+      margin-bottom: 5px;
+      color: var(--olive-deep);
+      font: 400 clamp(2rem, 4.4vw, 3.22rem)/1.05 var(--serif);
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+    #per { margin: 9px 0 15px; font-size: .88rem; }
+    .note { padding: 11px 13px; border-radius: 9px; background: var(--sage); font-size: .875rem; }
+    .note + .muted { margin-bottom: 0; }
+    details { margin-top: 12px; }
+    summary { color: var(--olive-deep); cursor: pointer; font-weight: 600; font-size: .9rem; }
+    .result-card details { padding-top: 8px; border-top: 1px solid var(--rule); }
+    .result-card details p { color: var(--muted); font-size: .88rem; }
+    .print-action { margin: 20px 0 0; }
+    .print-action button { width: 100%; }
+    .date-telegram { display: inline-block; margin-top: 6px; color: var(--olive-deep); font-size: .85rem; text-decoration: underline; }
+    .booking-action { margin: 10px 0 0; text-align: center; }
+    .booking-action .hero-action { width: 100%; min-height: 52px; font-size: 1rem; text-align: center; }
+    .service-list { display: grid; }
+    .service { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .service:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .service-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px 14px;
+      min-height: 44px;
+    }
+    .service-head label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1rem; cursor: pointer; }
+    .service-head input { width: 19px; height: 19px; flex: none; margin: 0; }
+    .service-amount { color: var(--olive-deep); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .service-fields { margin: 6px 0 8px; }
+    .service-fields .grid { grid-template-columns: repeat(auto-fit,minmax(min(155px,100%),1fr)); }
+    .service-fields p, .service-source { margin: 8px 0 0; font-size: .85rem; }
+    .service-source { display: block; color: var(--muted); }
+    sup { margin-left: -5px; color: var(--olive-deep); line-height: 1; }
+    .rent-hours { margin: 16px 0 9px; }
+    .budget-comparison { margin: 0 0 12px; }
+    .budget-comparison p { margin: 0; }
+    .budget-comparison p + p { margin-top: 3px; }
+    .budget-comparison p:first-child { color: var(--muted); }
+    .status { margin: 8px 0 0; }
+    @media (min-width: 960px) {
+      .layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; }
+      .result-card { position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow: auto; }
+    }
+    @media (max-width: 640px) {
+      #wedding-setup > .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      main { width: calc(100% - 28px); padding-block: 14px 36px; }
+      .hero {
+        min-height: 342px;
+        margin-bottom: 18px;
+        padding: 22px;
+        border-radius: 15px;
+        background-image: linear-gradient(90deg, #f8f1e4 2%, rgba(248, 241, 228, .91) 45%, rgba(248, 241, 228, .28) 100%),
+          url("../wedding-botanical.webp");
+      }
+      .hero-description { max-width: 21ch; }
+      .layout, .steps { gap: 14px; }
+      .card { border-radius: 13px; }
+    }
+    @media print {
+      body { background: white; }
+      main { width: 100%; padding: 0; }
+      .layout, .steps { display: block; }
+      .hero { min-height: 0; margin: 0 0 16px; padding: 0; border: 0; background: none; box-shadow: none; }
+      h1 { font-size: 2.4rem; }
+      h1 em { display: inline; }
+      .hero-action, button { display: none; }
+      .date-telegram, .booking-action { display: none; }
+      .card { margin-bottom: 12px; border-radius: 0; background: white; box-shadow: none; }
+      .service { break-inside: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="brand">Wedding Planner</p>
+      <h1>Zafferano <em>LOFT</em></h1>
+      <p class="hero-description">Калькулятор стоимости свадьбы на 2027 год.</p>
+      <a class="hero-action" href="#wedding-setup">Рассчитать смету</a>
+    </div>
+  </header>
+  <div class="layout">
+  <div class="steps">
+  <section class="card" id="wedding-setup" aria-labelledby="setup-heading">
+    <h2 id="setup-heading">Ваша свадьба</h2>
+    <div class="grid">
+      <div class="wedding-date">
+        <label>Дата свадьбы<input id="date" type="date" min="2027-01-01" max="2027-12-31"></label>
+        <a class="date-telegram" href="https://t.me/dushaaireq_bot" target="_blank" rel="noopener noreferrer">Уточнить, свободна ли дата в Телеграм</a>
+      </div>
+      <label>Количество гостей<input id="guests" type="number" min="1" step="1"></label>
+      <label>Желаемый бюджет, ₽<input id="budget" type="text" inputmode="decimal" data-price aria-describedby="budget-help" placeholder="Например, 2 000 000">
+        <small class="muted" id="budget-help">Необязательно. Сравним бюджет с учтёнными расходами в смете.</small>
+      </label>
+    </div>
+    <div class="service">
+      <label>Минимальный заказ ресторана, ₽<input id="deposit" type="text" inputmode="decimal" data-price aria-describedby="deposit-note"></label>
+      <p class="muted status" id="deposit-note"></p>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="food-heading">
+    <h2 id="food-heading">Питание и напитки</h2>
+    <div class="service">
+      <div class="service-head"><strong>Банкет</strong><span class="service-amount" id="banquet-amount"></span></div>
+      <div class="service-fields grid"><label><span id="banquet-label">Цена на гостя, ₽</span><input id="banquet" type="text" inputmode="decimal" data-price></label></div>
+    </div>
+    <div class="service">
+      <div class="service-head"><label><input id="welcome" type="checkbox">Фуршет</label><span class="service-amount" id="buffet-amount" hidden></span></div>
+      <div class="service-fields grid" id="buffet-fields" hidden><label><span id="buffet-label">Цена на гостя, ₽</span><input id="buffet" type="text" inputmode="decimal" data-price></label></div>
+    </div>
+    <div id="food-services" class="service-list"></div>
+    <div class="service">
+      <div class="service-head"><label><input id="cork" type="checkbox">Привезём свой алкоголь</label><span class="service-amount" id="cork-amount" hidden></span></div>
+      <label id="cork-label" class="service-fields" hidden>Пробковый сбор на гостя, ₽<input id="cork-price" type="text" inputmode="decimal" data-price></label>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="services-heading">
+    <h2 id="services-heading">Другие расходы свадьбы</h2>
+    <p class="muted">Отметьте нужные услуги. Длительность готового пакета указана в его описании.</p>
+    <div id="extras" class="service-list"></div>
+  </section>
+  </div>
+  <section class="card result-card" aria-labelledby="estimate-heading">
+    <h2 id="estimate-heading">Предварительная смета</h2>
+    <div id="error" class="note" hidden></div>
+    <div id="results">
+      <p class="muted" id="totalLabel">Учтённые расходы</p>
+      <div class="total" id="total"></div>
+      <p id="per"></p>
+      <table aria-label="Расходы по статьям"><tbody id="lines"></tbody></table>
+      <div class="note budget-comparison" id="budget-comparison" hidden>
+        <p id="desired-budget"></p>
+        <p id="remaining"></p>
+      </div>
+      <div class="note" id="missing"></div>
+      <p class="muted"><small>Цены предварительные. Суммы с копейками округлены до ближайшей тысячи рублей.</small></p>
+    </div>
+    <details>
+      <summary>Что входит в стоимость площадки</summary>
+      <p id="rent-includes"></p>
+    </details>
+    <details>
+      <summary>Источники и условия</summary>
+      <p id="service-note"></p>
+      <p id="venue-note"></p>
+      <p id="catering-note"></p>
+    </details>
+    <p class="print-action"><button type="button" onclick="window.print()">Распечатать / сохранить в PDF</button></p>
+    <div class="booking-action">
+      <a id="booking-link" class="hero-action" href="https://t.me/dushaaireq_bot" target="_blank" rel="noopener noreferrer">Отправить смету организатору и забронировать депозит</a>
+    </div>
+  </section>
+  </div>
+</main>
+<script id="initial-data" type="application/json">{"labels":{"rent":"Аренда площадки","banquet":"Банкет","buffet":"Фуршет","corkage":"Пробковый сбор","overtime":"Продление аренды","service_fee":"Сервисный сбор","soft_drinks":"Безалкогольные напитки","alcohol":"Покупка алкоголя","dessert":"Торт и десерты","host":"Ведущий","dj":"DJ","sound_light":"Дополнительные свет и звук","decor":"Декор и флористика","photographer":"Фотограф","videographer":"Видеограф","planner":"Организатор","coordinator":"Координатор","transport":"Транспорт","lodging":"Проживание гостей","rings":"Обручальные кольца","other":"Образы","deposit_topup":"Доплата до минимального заказа","equipment":"Базовые свет, звук и экран"},"rates":{"rent":0,"deposit_min":400000,"deposit_max":600000,"december_deposit":null,"banquet":5500,"service":0.1,"banquet_capacity":100,"buffet_capacity":150,"buffet":2750,"soft_drinks":null,"alcohol":null,"corkage":null,"sound_light":0,"production_savings_min":80000,"production_savings_max":120000,"catering_allowed":false,"dessert":4500,"rent_window":null,"lodging":null},"estimates":[{"code":"host","value":200000,"unit":"пакет","hours":8,"day":"thu_sat","includes":"dj"},{"code":"host","value":180000,"unit":"пакет","hours":8,"day":"sun_wed","includes":"dj"},{"code":"videographer","value":100000,"unit":"пакет","hours":8,"day":null,"includes":""},{"code":"videographer","value":120000,"unit":"пакет","hours":10,"day":null,"includes":""},{"code":"videographer","value":130000,"unit":"пакет","hours":12,"day":null,"includes":""},{"code":"photographer","value":8000,"unit":"час","hours":null,"day":null,"includes":""},{"code":"photographer","value":12000,"unit":"час","hours":null,"day":null,"includes":""},{"code":"planner","value":100000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"planner","value":120000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"planner","value":130000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"rings","value":58790,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"SOKOLOV, арт. 111202","url":"https://sokolov.ru/jewelry-catalog/product/111202/"},{"code":"rings","value":41430,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"SOKOLOV, арт. 110062","url":"https://sokolov.ru/jewelry-catalog/product/110062/"},{"code":"rings","value":45490,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"«Золотая Симфония», арт. 110130","url":"https://gold-symphony.ru/klassicheskoe-obruchalnoe-koltso-110130/"},{"code":"photographer","value":80000,"unit":"пакет","hours":10,"day":null,"includes":""}]}</script>
+<script>
+const $ = id => document.getElementById(id);
+const formatPrice = value => value.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+const money = value => formatPrice(value) + ' ₽';
+function roundEstimate(value) {
+  if (value === null) return null;
+  const rubles = Math.round((value + Number.EPSILON) * 100) / 100;
+  return Number.isInteger(rubles) ? rubles : Math.round(rubles / 1000) * 1000;
+}
+const foodServices = ['soft_drinks','alcohol','dessert'];
+const extraServices = ['host','dj','sound_light','decor','photographer','videographer','planner','coordinator','transport','lodging','rings','other'];
+const serviceCodes = [...foodServices,...extraServices];
+const manualOnly = new Set(['alcohol','transport','other']);
+const mandatory = new Set(['rent','banquet','service_fee','deposit_topup']);
+const numberOrNull = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+let data = JSON.parse($("initial-data").textContent);
+let edited = new Set();
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function field(labelText, input) {
+  const label = element('label',labelText);
+  label.append(input);
+  return label;
+}
+
+function amountInput(id) {
+  const input = element('input');
+  input.id = id;
+  input.type = 'number';
+  input.min = '0';
+  input.step = 'any';
+  input.placeholder = 'Не указано';
+  return input;
+}
+
+function options(id, choices) {
+  const select = element('select');
+  select.id = id;
+  for (const [value,text] of choices) select.add(new Option(text,value));
+  return select;
+}
+
+const quantityOptions = {
+  photographer:{unit:'час',title:'Время съёмки, ч',price:'Цена за час, ₽',mode:'По часам'},
+  dessert:{unit:'кг',title:'Вес торта, кг',price:'Цена за кг, ₽',mode:'По весу'},
+  lodging:{unit:'номер × ночь',title:'Количество номеров',price:'Цена за номер в сутки, ₽'}
+};
+const services = new Map();
+
+function clearServiceInput(input) {
+  input.value = '';
+  edited.delete(input.id);
+}
+
+for (const code of serviceCodes) {
+  const row = element('div');
+  row.className = 'service';
+  row.dataset.service = code;
+  const heading = element('div');
+  heading.className = 'service-head';
+  const toggle = element('input');
+  toggle.type = 'checkbox';
+  toggle.id = 'extra-' + code;
+  const caption = element('span');
+  const label = element('label');
+  label.append(toggle,caption);
+  if (['soft_drinks','rings','lodging'].includes(code)) label.append(element('sup','*'));
+  const result = element('span');
+  result.className = 'service-amount';
+  result.id = 'amount-' + code;
+  heading.append(label,result);
+  const fields = element('div');
+  fields.className = 'service-fields';
+  fields.id = 'fields-' + code;
+  const grid = element('div');
+  grid.className = 'grid';
+  const unit = quantityOptions[code];
+  const price = amountInput('price-' + code);
+  price.type = 'text';
+  price.inputMode = 'decimal';
+  price.dataset.price = '';
+  const priceCaption = element('span','Цена за услугу, ₽');
+  const priceLabel = field('',price);
+  priceLabel.prepend(priceCaption);
+  const quantity = unit ? amountInput('quantity-' + code) : null;
+  const quantityLabel = unit ? field(unit.title,quantity) : null;
+  const nights = code === 'lodging' ? amountInput('nights-lodging') : null;
+  if (nights) {
+    quantity.min = nights.min = '1';
+    quantity.step = nights.step = '1';
+    quantity.value = nights.value = '1';
+  }
+  const mode = unit && !nights ? options('mode-' + code,code === 'photographer'
+    ? [['flat','За всю услугу'],['unit',unit.mode]]
+    : [['unit',unit.mode],['flat','За всю услугу']]) : null;
+  if (mode) {
+    grid.append(field('Как считать',mode));
+    mode.addEventListener('change',() => {
+      clearServiceInput(price);
+      clearServiceInput(quantity);
+    });
+  }
+  if (quantityLabel) grid.append(quantityLabel);
+  if (nights) grid.append(field('Количество ночей',nights));
+  grid.append(priceLabel);
+  const hint = element('p');
+  hint.className = 'muted';
+  const coverage = element('small','Входит в выбранный пакет');
+  coverage.hidden = true;
+  fields.append(grid,hint);
+  row.append(heading,coverage,fields);
+  const source = element('small');
+  source.className = 'service-source';
+  if (code === 'soft_drinks') {
+    source.textContent = '* Напитки заказываются у ресторана и входят в минимальный заказ.';
+    row.append(source);
+  }
+  if (code === 'rings') {
+    source.hidden = true;
+    fields.append(source);
+  }
+  if (code === 'lodging') {
+    price.placeholder = 'Введите тариф отеля';
+    source.textContent = '* Укажите стоимость номера на дату свадьбы.';
+    fields.append(source);
+  }
+  toggle.checked = mandatory.has(code);
+  toggle.addEventListener('change',() => {
+    if (toggle.checked) return;
+    clearServiceInput(price);
+    if (quantity) clearServiceInput(quantity);
+    if (nights) {
+      clearServiceInput(nights);
+      quantity.value = nights.value = '1';
+    }
+    if (mode) mode.selectedIndex = 0;
+  });
+  services.set(code,{toggle,caption,result,fields,price,priceCaption,quantity,quantityLabel,mode,hint,coverage,nights,source});
+  $(foodServices.includes(code) ? 'food-services' : 'extras').append(row);
+}
+
+function sourceLink(name, url) {
+  const link = element('a',name);
+  link.href = url;
+  return link;
+}
+
+function settingsText() {
+  $('rent-includes').textContent = 'Профессиональные базовые свет, звук и экран входят в стоимость площадки. По предложению ориентир экономии на базовой технике — ' + money(data.rates.production_savings_min) + ' – ' + money(data.rates.production_savings_max) + '.';
+  const rate = new Intl.NumberFormat('ru-RU',{style:'percent',maximumFractionDigits:2}).format(data.rates.service);
+  $('service-note').textContent = 'В расчёте сервисный сбор ' + rate + ' применяется к меню банкета и выбранного фуршета. Базу начисления при минимальном заказе уточните у ресторана.';
+  $('venue-note').textContent = 'Банкет до ' + data.rates.banquet_capacity + ' гостей, фуршет до ' + data.rates.buffet_capacity + ' гостей. Время аренды и доступность даты нужно уточнить.';
+  $('catering-note').textContent = 'Собственная кухня и бар. Сторонний кейтеринг не допускается.';
+}
+function highestEstimate(candidates) {
+  return candidates.reduce((best,tariff) => !best || tariff.value > best.value ? tariff : best,null);
+}
+
+function averageEstimate(candidates) {
+  if (!candidates.length) return null;
+  return candidates.reduce((total,tariff) => total + tariff.value,0) / candidates.length;
+}
+
+function estimateFor(code, date = $('date').value, unit = null) {
+  const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
+  const candidates = data.estimates.filter(tariff => tariff.code === code &&
+    (unit ? tariff.unit === unit : tariff.unit !== quantityOptions[code]?.unit) &&
+    (!tariff.day || (tariff.day === 'thu_sat' && weekday >= 4 && weekday <= 6) ||
+      (tariff.day === 'sun_wed' && weekday <= 3)));
+  const current = candidates;
+  if (code === 'planner') {
+    return highestEstimate(current.filter(tariff => tariff.unit === 'событие'));
+  }
+  if (code === 'rings') {
+    const rings = current.filter(tariff => tariff.unit === 'кольцо');
+    const average = averageEstimate(rings);
+    return average === null ? null : {value:average*2,sources:rings};
+  }
+  if (code === 'dessert') {
+    const price = numberOrNull(data.rates.dessert);
+    return unit === 'кг' && price !== null ? {value:price} : null;
+  }
+  if (code === 'photographer' && !unit && !current.length) {
+    return null;
+  }
+  return highestEstimate(current);
+}
+
+function showAmount(node, value, visible = true) {
+  node.hidden = !visible;
+  node.textContent = visible ? (value === null ? 'Цена уточняется' : money(value)) : '';
+}
+
+function applyData(next, initial = false) {
+  data = next;
+  for (const id of ['banquet','buffet']) {
+    const value = numberOrNull(data.rates[id]);
+    $(id).min = String(id === 'banquet' ? value ?? 0 : 0);
+    $(id + '-label').textContent = data.labels[id] + ' на гостя, ₽';
+    if (initial || !edited.has(id)) setPrice($(id),value);
+  }
+  if (initial) { $('date').value = '2027-06-19'; $('guests').value = '50'; }
+  if (initial || !edited.has('cork-price')) setPrice($('cork-price'),numberOrNull(data.rates.corkage));
+  for (const [code,control] of services) control.caption.textContent = data.labels[code];
+  settingsText();
+  calc();
+}
+function readPrice(input) {
+  const normalized = input.value.replace(/\s/g,'').replace(',','.');
+  return /^-?\d+(?:\.\d{0,2})?$/.test(normalized) ? Number(normalized) : NaN;
+}
+
+const amount = id => {
+  const input = $(id);
+  return numberOrNull(input.hasAttribute('data-price') ? readPrice(input) : input.valueAsNumber);
+};
+const setPrice = (input,value) => { input.value = value == null ? '' : formatPrice(value); };
+const multiply = (value,quantity) => value === null || quantity === null ? null : value * quantity;
+
+function serviceLine(code, control, included, duration) {
+  const {toggle,result,fields,price,priceCaption,quantity,quantityLabel,mode,hint,coverage,nights,source} = control;
+  const covered = included.has(code);
+  const enabled = toggle.checked && !covered;
+  const unit = nights || mode?.value === 'unit' ? quantityOptions[code] : null;
+  let estimate = manualOnly.has(code) ? null : estimateFor(code,$('date').value,unit?.unit);
+  if (code === 'photographer' && !unit && !estimate && duration !== null) {
+    const hourly = estimateFor(code,$('date').value,'час');
+    if (hourly) estimate = {value:hourly.value*duration,hours:duration};
+  }
+  const venuePrice = ['soft_drinks','alcohol','lodging'].includes(code) ? numberOrNull(data.rates[code]) : null;
+  const published = venuePrice ?? estimate?.value ?? null;
+  toggle.disabled = covered;
+  coverage.hidden = !covered;
+  fields.hidden = price.disabled = !enabled;
+  if (mode) mode.disabled = !enabled;
+  if (nights) nights.disabled = !enabled;
+  if (quantityLabel) quantityLabel.hidden = quantity.disabled = !enabled || !unit;
+  if (!enabled) {
+    showAmount(result,null,false);
+    return [code,0];
+  }
+  priceCaption.textContent = unit?.price ?? 'Цена за услугу, ₽';
+  if (!edited.has(price.id)) setPrice(price,unit ? published : roundEstimate(published));
+  if (unit && code === 'photographer' && !edited.has(quantity.id)) quantity.value = duration ?? '';
+  if (estimate && !edited.has(price.id)) {
+    for (const item of (estimate.includes ?? '').split(',')) {
+      if (item.trim()) included.add(item.trim());
+    }
+  }
+  const priceValue = amount(price.id);
+  const count = unit ? amount(quantity.id) : null;
+  const cost = roundEstimate(unit ? multiply(priceValue,nights ? multiply(count,amount(nights.id)) : count) : priceValue);
+  showAmount(result,cost);
+  const usingEstimate = estimate && !edited.has(price.id);
+  let description = '';
+  if (code === 'planner' && usingEstimate) {
+    description = 'Ориентир за организацию свадьбы. Координация включена.';
+  } else if (code === 'host' && usingEstimate) {
+    description = 'Пакет до ' + estimate.hours + ' ч. Ведущий, работа DJ и выездная церемония.';
+  } else if (code === 'photographer' && unit && !edited.has(quantity.id) && duration !== null) {
+    description = 'По умолчанию указано всё время аренды. Часы можно изменить.';
+  } else if (estimate?.hours && usingEstimate) {
+    description = 'Пакет на ' + estimate.hours + ' ч.' +
+      (code === 'photographer' ? ' Цену и выезд в Zafferano LOFT нужно подтвердить.' : '');
+  } else if (code === 'dessert' && unit && priceValue === null) {
+    description = 'Цена за килограмм требует уточнения. Введите цену кондитера.';
+  }
+  if (code === 'rings') {
+    source.hidden = !usingEstimate || !estimate.sources?.length;
+    source.replaceChildren('* Ориентир за два кольца по средним ценам магазинов');
+    const links = estimate?.sources?.filter(item => item.url?.startsWith('https://')) ?? [];
+    if (links.length) {
+      source.append(' ');
+      links.forEach((item,index) => {
+        if (index) source.append(', ');
+        source.append(sourceLink(item.source || 'каталог',item.url));
+      });
+    }
+    source.append('.');
+  }
+  hint.textContent = description;
+  hint.hidden = !description;
+  return [code,cost];
+}
+function updateBookingDraft() {
+  const date = $('date');
+  const weddingDay = date.value && date.validity.valid
+    ? ' на ' + new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date.value))
+    : '';
+  const message = 'Добрый день! Хочу обсудить условия организации свадьбы' + weddingDay +
+    ' на площадке Zafferano LOFT. Прошу уточнить, свободна ли дата, и рассказать об условиях бронирования и внесения депозита.';
+  const link = $('booking-link');
+  const url = new URL(link.href);
+  url.search = '?text=' + encodeURIComponent(message);
+  link.href = url;
+}
+
+function calc() {
+  updateBookingDraft();
+  const date = $('date').value;
+  const guests = amount('guests');
+  const welcome = $('welcome').checked;
+  const cork = $('cork').checked;
+  const december = date.slice(5,7) === '12';
+  const suggestedDeposit = december ? numberOrNull(data.rates.december_deposit) : data.rates.deposit_min;
+  if (!edited.has('deposit')) setPrice($('deposit'),suggestedDeposit);
+  const deposit = amount('deposit');
+  $('deposit-note').textContent = december ? 'В декабре минимальный заказ выше. Введите согласованную сумму.' :
+    'Ориентир по предложению — ' + money(data.rates.deposit_min) + ' – ' + money(data.rates.deposit_max) + '. Введите подтверждённый минимум на вашу дату.';
+  $('buffet-fields').hidden = $('buffet').disabled = !welcome;
+  if (welcome && !edited.has('buffet')) setPrice($('buffet'),numberOrNull(data.rates.buffet));
+  $('cork-label').hidden = $('cork-price').disabled = !cork;
+  const banquet = amount('banquet');
+  const buffet = amount('buffet');
+  const food = roundEstimate(multiply(banquet,guests));
+  const reception = welcome ? roundEstimate(multiply(buffet,guests)) : 0;
+  const corkage = cork ? roundEstimate(multiply(amount('cork-price'),guests)) : 0;
+  showAmount($('banquet-amount'),food);
+  showAmount($('buffet-amount'),reception,welcome);
+  showAmount($('cork-amount'),corkage,cork);
+  const included = new Set();
+  const serviceLines = Array.from(services,([code,control]) => serviceLine(code,control,included,null));
+  const invalid = !/^2027-\d\d-\d\d$/.test(date) || !Number.isInteger(guests) || guests < 1 ||
+    (banquet !== null && banquet < Number($('banquet').min)) ||
+    (welcome && buffet !== null && buffet < Number($('buffet').min)) ||
+    ($('extra-lodging').checked && ['quantity-lodging','nights-lodging'].some(id =>
+      $(id).value !== '' && (!Number.isInteger(amount(id)) || amount(id) < 1))) ||
+    [...document.querySelectorAll('input[type=number]:not(:disabled),input[data-price]:not(:disabled)')]
+      .some(input => input.value.trim() !== '' && amount(input.id) === null);
+  $('error').hidden = !invalid;
+  $('results').hidden = invalid;
+  if (invalid) {
+    $('error').textContent = 'Проверьте дату (2027 год), число гостей, минимальные цены меню и введённые суммы.';
+    return;
+  }
+  const menuBase = food === null || reception === null ? null : banquet * guests + (welcome ? buffet * guests : 0);
+  const service = roundEstimate(multiply(data.rates.service,menuBase));
+  const restaurantExtras = serviceLines.filter(([code]) => ['soft_drinks','alcohol'].includes(code));
+  const knownRestaurant = (food ?? 0) + (reception ?? 0) + restaurantExtras.reduce((sum,[,cost]) => sum + (cost ?? 0),0);
+  const topUp = deposit === null ? null : Math.max(0,deposit - knownRestaurant);
+  const lines = [['rent',data.rates.rent],['banquet',food],['service_fee',service]];
+  if (welcome) lines.push(['buffet',reception]);
+  if (cork) lines.push(['corkage',corkage]);
+  if (topUp === null || topUp > 0) lines.push(['deposit_topup',topUp]);
+  lines.push(['equipment',data.rates.sound_light]);
+  lines.push(...serviceLines.filter(([code]) => services.get(code).toggle.checked || included.has(code)));
+  const sum = lines.reduce((total,[,value]) => total + (value ?? 0),0);
+  const unknownRequired = serviceCodes.filter(code => mandatory.has(code) && !services.get(code).toggle.checked)
+    .map(code => data.labels[code]);
+  const unknownOptional = [];
+  $('lines').replaceChildren(...lines.map(([code,value]) => {
+    const name = data.labels[code] + (code === 'service_fee' ? ' (оценка)' : '');
+    if (value === null) {
+      const required = mandatory.has(code) || code === 'buffet' || code === 'corkage';
+      (required ? unknownRequired : unknownOptional).push(name);
+    }
+    const row = element('tr');
+    row.dataset.article = code;
+    row.append(element('td',name),element('td',included.has(code) || (code === 'equipment' && value === 0) ? 'Включено' :
+      value === null ? 'Не указано' : money(value)));
+    return row;
+  }));
+  $('total').textContent = money(sum);
+  $('per').textContent = 'Учтённая сумма на гостя: ' + money(roundEstimate(sum / guests));
+  const budget = amount('budget');
+  $('budget-comparison').hidden = budget === null;
+  if (budget !== null) {
+    $('desired-budget').textContent = 'Желаемый бюджет — ' + money(budget);
+    const difference = Math.abs(budget - sum);
+    const rounded = roundEstimate(difference);
+    const differenceLabel = rounded === 0 ? 'менее 1 000 ₽' : money(rounded);
+    $('remaining').textContent = difference === 0 ? 'Учтённые расходы совпадают с бюджетом.' :
+      (budget > sum ? 'Остаток после учтённых расходов — ' : 'Учтённые расходы выше бюджета на ') + differenceLabel + '.';
+  }
+  const notes = [];
+  if (unknownRequired.length) notes.push('Смета неполная. Нужно уточнить: ' + unknownRequired.join(', ') + '.');
+  if (unknownOptional.length) notes.push('Выбранные расходы без цены: ' + unknownOptional.join(', ') + '.');
+  if (guests > data.rates.banquet_capacity) notes.push("Число гостей превышает вместимость для банкета. Уточните формат у ресторана.");
+  if (!december && !edited.has('deposit')) notes.push('В расчёте нижняя граница минимального заказа. Подтвердите сумму на вашу дату.');
+  $('missing').textContent = notes.join(' ');
+  $('missing').hidden = notes.length === 0;
+}
+
+document.addEventListener('input',event => {
+  if (event.target.type === 'number' || event.target.hasAttribute('data-price')) edited.add(event.target.id);
+  calc();
+});
+document.addEventListener('change',calc);
+document.addEventListener('focusout',event => {
+  if (!event.target.hasAttribute('data-price')) return;
+  const value = amount(event.target.id);
+  if (value !== null) setPrice(event.target,value);
+});
+$('welcome').addEventListener('change',() => {
+  if (!$('welcome').checked) clearServiceInput($('buffet'));
+});
+
+applyData(data,true);
+</script>
+</body>
+</html>
