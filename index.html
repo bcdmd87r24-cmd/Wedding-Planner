@@ -141,6 +141,9 @@
     .result-card details p { color: var(--muted); font-size: .88rem; }
     .print-action { margin: 20px 0 0; }
     .print-action button { width: 100%; }
+    .date-telegram { display: inline-block; margin-top: 6px; color: var(--olive-deep); font-size: .85rem; text-decoration: underline; }
+    .booking-action { margin: 10px 0 0; }
+    .booking-action .hero-action { width: 100%; min-height: 52px; font-size: 1rem; text-align: center; }
     .service-list { display: grid; }
     .service { padding: 8px 0; border-bottom: 1px solid var(--rule); }
     .service:last-child { border-bottom: 0; padding-bottom: 2px; }
@@ -195,6 +198,7 @@
       h1 { font-size: 2.4rem; }
       h1 em { display: inline; }
       .hero-action, button, #data-source { display: none; }
+      .date-telegram, .booking-action { display: none; }
       .card { margin-bottom: 12px; border-radius: 0; background: white; box-shadow: none; }
       .service { break-inside: avoid; }
       tr { break-inside: avoid; }
@@ -216,7 +220,10 @@
   <section class="card" id="wedding-setup" aria-labelledby="setup-heading">
     <h2 id="setup-heading">Ваша свадьба</h2>
     <div class="grid">
-      <label>Дата свадьбы<input id="date" type="date" min="2027-01-01" max="2027-12-31"></label>
+      <div>
+        <label>Дата свадьбы<input id="date" type="date" min="2027-01-01" max="2027-12-31"></label>
+        <a class="date-telegram" href="https://t.me/dusha_ai_events" target="_blank" rel="noopener noreferrer">Уточнить, свободна ли дата в Телеграм</a>
+      </div>
       <label>Количество гостей<input id="guests" type="number" min="1" step="1"></label>
       <label>Желаемый бюджет, ₽<input id="budget" type="text" inputmode="decimal" data-price aria-describedby="budget-help" placeholder="Например, 2 000 000">
         <small class="muted" id="budget-help">Необязательно. Сравним бюджет с учтёнными расходами в смете.</small>
@@ -276,6 +283,9 @@
       <p id="catering-note"></p>
     </details>
     <p class="print-action"><button type="button" onclick="window.print()">Распечатать / сохранить в PDF</button></p>
+    <p class="booking-action">
+      <a class="hero-action" href="https://t.me/dusha_ai_events" target="_blank" rel="noopener noreferrer">Отправить смету организатору и забронировать депозит</a>
+    </p>
   </section>
   </div>
 </main>
