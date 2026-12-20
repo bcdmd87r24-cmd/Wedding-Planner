@@ -117,7 +117,11 @@
       font: 1rem/1.25 var(--sans);
     }
     input::placeholder { color: #666b5c; }
-    input[type=date] { max-inline-size: 100%; text-align: left; }
+    .wedding-date { min-inline-size: 0; }
+    #date { display: block; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; text-align: left; }
+    @supports (-webkit-touch-callout: none) {
+      #date { -webkit-appearance: none; }
+    }
     input[type=date]::-webkit-date-and-time-value { text-align: left; }
     input[type=checkbox] { accent-color: var(--olive); }
     #budget-help { display: block; margin-top: 6px; font-weight: 400; line-height: 1.35; }
@@ -142,7 +146,9 @@
     .print-action { margin: 20px 0 0; }
     .print-action button { width: 100%; }
     .date-telegram { display: inline-block; margin-top: 6px; color: var(--olive-deep); font-size: .85rem; text-decoration: underline; }
-    .booking-action { margin: 10px 0 0; }
+    .booking-action { margin: 10px 0 0; text-align: center; }
+    .booking-action button { margin-top: 4px; padding: 4px 8px; border: 0; background: transparent; color: var(--olive-deep); text-decoration: underline; }
+    .booking-action textarea { width: 100%; margin-top: 6px; font: inherit; }
     .booking-action .hero-action { width: 100%; min-height: 52px; font-size: 1rem; text-align: center; }
     .service-list { display: grid; }
     .service { padding: 8px 0; border-bottom: 1px solid var(--rule); }
@@ -220,7 +226,7 @@
   <section class="card" id="wedding-setup" aria-labelledby="setup-heading">
     <h2 id="setup-heading">Ваша свадьба</h2>
     <div class="grid">
-      <div>
+      <div class="wedding-date">
         <label>Дата свадьбы<input id="date" type="date" min="2027-01-01" max="2027-12-31"></label>
         <a class="date-telegram" href="https://t.me/dusha_ai_events" target="_blank" rel="noopener noreferrer">Уточнить, свободна ли дата в Телеграм</a>
       </div>
@@ -283,13 +289,16 @@
       <p id="catering-note"></p>
     </details>
     <p class="print-action"><button type="button" onclick="window.print()">Распечатать / сохранить в PDF</button></p>
-    <p class="booking-action">
-      <a class="hero-action" href="https://t.me/dusha_ai_events" target="_blank" rel="noopener noreferrer">Отправить смету организатору и забронировать депозит</a>
-    </p>
+    <div class="booking-action">
+      <a id="booking-link" class="hero-action" href="https://t.me/dusha_ai_events?direct" target="_blank" rel="noopener noreferrer">Отправить смету организатору и забронировать депозит</a>
+      <button id="copy-booking" type="button">Скопировать сообщение для Telegram</button>
+      <div id="booking-status" class="muted" role="status"></div>
+      <textarea id="booking-draft" aria-label="Сообщение для Telegram" rows="4" readonly hidden></textarea>
+    </div>
   </section>
   </div>
 </main>
-<script id="initial-data" type="application/json">{"labels":{"rent":"Аренда площадки","banquet":"Банкет","buffet":"Фуршет","corkage":"Пробковый сбор","overtime":"Продление аренды","service_fee":"Сервисный сбор","soft_drinks":"Безалкогольные напитки","alcohol":"Покупка алкоголя","dessert":"Торт и десерты","host":"Ведущий","dj":"DJ","sound_light":"Звук и свет","decor":"Декор и флористика","photographer":"Фотограф","videographer":"Видеограф","planner":"Организатор","coordinator":"Координатор","transport":"Транспорт","lodging":"Проживание в Pine River","rings":"Обручальные кольца","other":"Образы"},"months":{"1":"standard","2":"standard","3":"standard","4":"low","5":"high","6":"summer","7":"summer","8":"summer","9":"high","10":"standard","11":"low","12":"high"},"exceptions":{"2027-04-27":"sat","2027-05-27":"sat","2027-06-06":"sat","2027-06-07":"sat","2027-06-27":"sat","2027-07-07":"sat","2027-07-27":"sat","2027-08-08":"sat","2027-08-27":"sat","2027-09-27":"sat","2027-12-27":"sat"},"rent":{"standard:mon_wed":150000,"standard:thu_sun":170000,"standard:fri":230000,"standard:sat":270000,"low:mon_wed":130000,"low:thu_sun":160000,"low:fri":200000,"low:sat":230000,"high:mon_wed":160000,"high:thu_sun":190000,"high:fri":240000,"high:sat":360000,"summer:mon_wed":220000,"summer:thu_sun":300000,"summer:fri":420000,"summer:sat":600000},"amounts":{"banquet":{"value":10000,"unit":"гость","minimum":true},"buffet":{"value":2500,"unit":"гость","minimum":true},"corkage":{"value":1000,"unit":"гость","minimum":false},"overtime":{"value":30000,"unit":"час","minimum":false}},"service":0.11,"settings":{"venue_name":"Амбар","product_name":"Wedding Planner","rent_open":0.3333333333333333,"rent_close":0.9583333333333334,"overtime_max":3,"service_base":null,"banquet_min_total":null,"guest_capacity":null,"form_date":46557,"form_guests":50,"form_budget":null,"form_hours":0,"form_buffet":true,"form_corkage":true,"form_sound":null,"rent_includes":"Мебель, текстиль для круглых столов, салфетки, сервировка, один розжиг костровой чаши, две гримёрки, цветная заливка потолка, зона и стулья для регистрации"},"catering":[{"name":"Сбор за привоз кейтеринга","value":3500,"unit":"гость"},{"name":"Клининг зала","value":40000,"unit":"событие"},{"name":"Банкетный менеджер / 12 ч","value":45000,"unit":"пакет"},{"name":"Банкетный менеджер / доп. час","value":3500,"unit":"час"}],"estimates":[{"code":"lodging","value":10800,"unit":"номер × ночь","hours":null,"day":null,"includes":""},{"code":"host","value":200000,"unit":"пакет","hours":8,"day":"thu_sat","includes":"dj"},{"code":"host","value":180000,"unit":"пакет","hours":8,"day":"sun_wed","includes":"dj"},{"code":"videographer","value":100000,"unit":"пакет","hours":8,"day":null,"includes":""},{"code":"videographer","value":120000,"unit":"пакет","hours":10,"day":null,"includes":""},{"code":"videographer","value":130000,"unit":"пакет","hours":12,"day":null,"includes":""},{"code":"photographer","value":8000,"unit":"час","hours":null,"day":null,"includes":""},{"code":"photographer","value":12000,"unit":"час","hours":null,"day":null,"includes":""},{"code":"sound_light","value":617250,"unit":"комплект","hours":null,"day":null,"includes":""},{"code":"sound_light","value":685833.3,"unit":"комплект","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":350,"unit":"бутылка 0,5 л","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":500,"unit":"порция 0,3 л","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":350,"unit":"бутылка 0,5 л","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":500,"unit":"порция 0,3 л","hours":null,"day":null,"includes":""},{"code":"planner","value":100000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"planner","value":120000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"planner","value":130000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"rings","value":58790,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"SOKOLOV, арт. 111202","url":"https://sokolov.ru/jewelry-catalog/product/111202/"},{"code":"rings","value":41430,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"SOKOLOV, арт. 110062","url":"https://sokolov.ru/jewelry-catalog/product/110062/"},{"code":"rings","value":45490,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"«Золотая Симфония», арт. 110130","url":"https://gold-symphony.ru/klassicheskoe-obruchalnoe-koltso-110130/"},{"code":"photographer","value":80000,"unit":"пакет","hours":10,"day":null,"includes":""},{"code":"dessert","value":1700,"unit":"кг","hours":null,"day":null,"includes":""},{"code":"dessert","value":2500,"unit":"кг","hours":null,"day":null,"includes":""},{"code":"dessert","value":3000,"unit":"кг","hours":null,"day":null,"includes":""},{"code":"dessert","value":3290,"unit":"кг","hours":null,"day":null,"includes":""}]}</script>
+<script id="initial-data" type="application/json">{"labels":{"rent":"Аренда площадки","banquet":"Банкет","buffet":"Фуршет","corkage":"Пробковый сбор","overtime":"Продление аренды","service_fee":"Сервисный сбор","soft_drinks":"Безалкогольные напитки","alcohol":"Покупка алкоголя","dessert":"Торт и десерты","host":"Ведущий","dj":"DJ","sound_light":"Звук и свет","decor":"Декор и флористика","photographer":"Фотограф","videographer":"Видеограф","planner":"Организатор","coordinator":"Координатор","transport":"Транспорт","lodging":"Проживание в Pine River","rings":"Обручальные кольца","other":"Образы"},"months":{"1":"standard","2":"standard","3":"standard","4":"low","5":"high","6":"summer","7":"summer","8":"summer","9":"high","10":"standard","11":"low","12":"high"},"exceptions":{"2027-04-27":"sat","2027-05-27":"sat","2027-06-06":"sat","2027-06-07":"sat","2027-06-27":"sat","2027-07-07":"sat","2027-07-27":"sat","2027-08-08":"sat","2027-08-27":"sat","2027-09-27":"sat","2027-12-27":"sat"},"rent":{"standard:mon_wed":150000,"standard:thu_sun":170000,"standard:fri":230000,"standard:sat":270000,"low:mon_wed":130000,"low:thu_sun":160000,"low:fri":200000,"low:sat":230000,"high:mon_wed":160000,"high:thu_sun":190000,"high:fri":240000,"high:sat":360000,"summer:mon_wed":220000,"summer:thu_sun":300000,"summer:fri":420000,"summer:sat":600000},"amounts":{"banquet":{"value":10000,"unit":"гость","minimum":true},"buffet":{"value":2500,"unit":"гость","minimum":true},"corkage":{"value":1000,"unit":"гость","minimum":false},"overtime":{"value":30000,"unit":"час","minimum":false}},"service":0.11,"settings":{"venue_name":"Амбар","product_name":"Wedding Planner","rent_open":0.3333333333333333,"rent_close":0.9583333333333334,"overtime_max":3,"service_base":null,"banquet_min_total":null,"guest_capacity":null,"form_date":46557,"form_guests":50,"form_budget":null,"form_hours":0,"form_buffet":true,"form_corkage":true,"form_sound":null,"rent_includes":"Мебель, текстиль для круглых столов, салфетки, сервировка, один розжиг костровой чаши, две гримёрки, цветная заливка потолка, зона и стулья для регистрации"},"catering":[{"name":"Сбор за привоз кейтеринга","value":3500,"unit":"гость"},{"name":"Клининг зала","value":40000,"unit":"событие"},{"name":"Банкетный менеджер / 12 ч","value":45000,"unit":"пакет"},{"name":"Банкетный менеджер / доп. час","value":3500,"unit":"час"}],"estimates":[{"code":"lodging","value":10800,"unit":"номер × ночь","hours":null,"day":null,"includes":""},{"code":"host","value":200000,"unit":"пакет","hours":8,"day":"thu_sat","includes":"dj"},{"code":"host","value":180000,"unit":"пакет","hours":8,"day":"sun_wed","includes":"dj"},{"code":"videographer","value":100000,"unit":"пакет","hours":8,"day":null,"includes":""},{"code":"videographer","value":120000,"unit":"пакет","hours":10,"day":null,"includes":""},{"code":"videographer","value":130000,"unit":"пакет","hours":12,"day":null,"includes":""},{"code":"photographer","value":8000,"unit":"час","hours":null,"day":null,"includes":""},{"code":"photographer","value":12000,"unit":"час","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":350,"unit":"бутылка 0,5 л","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":500,"unit":"порция 0,3 л","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":350,"unit":"бутылка 0,5 л","hours":null,"day":null,"includes":""},{"code":"soft_drinks","value":500,"unit":"порция 0,3 л","hours":null,"day":null,"includes":""},{"code":"planner","value":100000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"planner","value":120000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"planner","value":130000,"unit":"событие","hours":null,"day":null,"includes":"coordinator"},{"code":"rings","value":58790,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"SOKOLOV, арт. 111202","url":"https://sokolov.ru/jewelry-catalog/product/111202/"},{"code":"rings","value":41430,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"SOKOLOV, арт. 110062","url":"https://sokolov.ru/jewelry-catalog/product/110062/"},{"code":"rings","value":45490,"unit":"кольцо","hours":null,"day":null,"includes":"","source":"«Золотая Симфония», арт. 110130","url":"https://gold-symphony.ru/klassicheskoe-obruchalnoe-koltso-110130/"},{"code":"photographer","value":80000,"unit":"пакет","hours":10,"day":null,"includes":""}]}</script>
 <script>
 const $ = id => document.getElementById(id);
 const formatPrice = value => value.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
@@ -497,10 +506,7 @@ function estimateFor(code, date = $('date').value, unit = null) {
     const average = averageEstimate(rings);
     return average === null ? null : {value:average*2,sources:rings};
   }
-  if (code === 'dessert') {
-    const average = averageEstimate(current);
-    return unit !== 'кг' || average === null ? null : {value:Math.round(average/100)*100};
-  }
+  if (code === 'dessert') return unit === 'кг' ? {value:4500} : null;
   if (code === 'photographer' && !unit && !current.length) {
     return null;
   }
@@ -639,8 +645,6 @@ function serviceLine(code, control, included, duration) {
     description = 'Ориентир за организацию свадьбы. Координация включена.';
   } else if (code === 'host' && usingEstimate) {
     description = 'Пакет до ' + estimate.hours + ' ч. Ведущий, работа DJ и выездная церемония.';
-  } else if (code === 'sound_light' && usingEstimate) {
-    description = 'Пакет оборудования, сцена, доставка и техническая команда. Работа DJ учитывается отдельно или в пакете ведущего. Цена для «Амбара» уточняется.';
   } else if (code === 'photographer' && unit && !edited.has(quantity.id) && duration !== null) {
     description = 'По умолчанию указано всё время аренды. Часы можно изменить.';
   } else if (estimate?.hours && usingEstimate) {
@@ -649,7 +653,7 @@ function serviceLine(code, control, included, duration) {
   } else if (code === 'dessert' && unit && priceValue === null) {
     description = 'Цена за килограмм требует уточнения. Введите цену кондитера.';
   } else if (code === 'dessert' && unit && usingEstimate) {
-    description = 'Средняя цена по предложениям кондитерских Москвы и Подмосковья. Сложный декор и доставку уточняйте отдельно.';
+    description = 'Цена за килограмм торта на площадке «Амбар».';
   }
   if (code === 'rings') {
     source.hidden = !usingEstimate || !estimate.sources?.length;
@@ -668,7 +672,40 @@ function serviceLine(code, control, included, duration) {
   hint.hidden = !description;
   return [code,cost];
 }
+function updateBookingDraft() {
+  const date = $('date');
+  const weddingDay = date.value && date.validity.valid
+    ? ' на ' + new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date.value))
+    : '';
+  const message = 'Добрый день! Хочу обсудить условия организации свадьбы' + weddingDay +
+    ' на площадке «Амбар». Прошу уточнить, свободна ли дата, и рассказать об условиях бронирования и внесения депозита.';
+  const link = $('booking-link');
+  const url = new URL(link.href);
+  url.searchParams.set('text',message);
+  link.href = url;
+  $('booking-draft').value = message;
+  $('booking-status').textContent = '';
+}
+
+async function copyBookingDraft() {
+  const draft = $('booking-draft');
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    draft.hidden = true;
+    $('booking-status').textContent = 'Сообщение скопировано. Вставьте его в Telegram.';
+  } catch {
+    draft.hidden = false;
+    draft.focus();
+    draft.select();
+    $('booking-status').textContent = 'Скопируйте выделенное сообщение и вставьте его в Telegram.';
+  }
+}
+
+$('booking-link').addEventListener('click',copyBookingDraft);
+$('copy-booking').addEventListener('click',copyBookingDraft);
+
 function calc() {
+  updateBookingDraft();
   const date = $('date').value;
   const guests = amount('guests');
   const welcome = $('welcome').checked;
